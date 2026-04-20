@@ -1,0 +1,23 @@
+name = "capi-gateway"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Substitua pelo seu Cloudflare Account ID
+# Encontrar em: https://dash.cloudflare.com > lado direito da tela
+account_id = "SEU_ACCOUNT_ID_AQUI"
+
+# KV Namespace para conversões offline
+# Criar primeiro: npx wrangler kv:namespace create "CLICK_IDS"
+# Copiar o id gerado e colar abaixo
+[[kv_namespaces]]
+binding = "CLICK_IDS"
+id = "ID_DO_SEU_KV_NAMESPACE_AQUI"
+
+# Rota personalizada (opcional - requer domínio no Cloudflare)
+# routes = [
+#   { pattern = "capi.seudominio.com/*", zone_name = "seudominio.com" }
+# ]
+
+# Variáveis de ambiente NÃO secretas (secrets vão via wrangler secret put)
+# [vars]
+# DEBUG = "false"
